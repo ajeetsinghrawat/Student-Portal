@@ -97,6 +97,4 @@ router.delete("/teacher/:id", protect, onlyAdmin, async (req, res) => {
   }
 });
 
-
-
 module.exports = router;

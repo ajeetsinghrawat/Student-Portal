@@ -95,5 +95,4 @@ router.post("/student/login", async (req, res) => {
     res.status(500).json({ message: "Student login error", error: error.message });
   }
 });
-
 module.exports = router;
