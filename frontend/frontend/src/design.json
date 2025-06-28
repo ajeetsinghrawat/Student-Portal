@@ -1,0 +1,130 @@
+{
+    "elementStyling": {
+      "header": {
+        "background": "#FFFFFF",
+        "textColor": "#000000",
+        "activeLinkColor": "#0056CC",
+        "donateButton": {
+          "background": "#0056CC",
+          "text": "#FFFFFF",
+          "hover": {
+            "background": "#0042A0"
+          },
+          "borderRadius": "6px"
+        }
+      },
+      "heroSection": {
+        "backgroundGradient": "linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.4) 100%)",
+        "overlayImage": "semi-transparent overlay on classroom image",
+        "headlineText": "#FFFFFF",
+        "subText": "#FFFFFF"
+      },
+      "cards": {
+        "background": "#FFFFFF",
+        "border": "#E0E0E0",
+        "shadow": "0 2px 6px rgba(0,0,0,0.06)",
+        "borderRadius": "12px",
+        "hover": {
+          "shadow": "0 4px 12px rgba(0,0,0,0.10)"
+        },
+        "icons": {
+          "containerBackground": "#F5F5F5",
+          "fillColor": "#0056CC",
+          "borderRadius": "50%"
+        },
+        "textColor": {
+          "title": "#1C1C1C",
+          "body": "#5C5C5C"
+        }
+      },
+      "buttons": {
+        "primary": {
+          "background": "#F9A825",
+          "text": "#FFFFFF",
+          "hover": {
+            "background": "#F57F17"
+          },
+          "borderRadius": "8px"
+        },
+        "secondary": {
+          "background": "#FFFFFF",
+          "text": "#0056CC",
+          "border": "#0056CC",
+          "hover": {
+            "background": "#F0F8FF"
+          }
+        }
+      },
+      "mapSection": {
+        "background": "#6A8B92",
+        "mapImageOpacity": "100%",
+        "borderRadius": "8px",
+        "shadow": "none"
+      },
+      "testimonials": {
+        "card": {
+          "background": "#FFFFFF",
+          "shadow": "0 2px 6px rgba(0,0,0,0.06)",
+          "borderRadius": "10px",
+          "textColor": {
+            "name": "#1C1C1C",
+            "quote": "#3A3A3A"
+          },
+          "iconColor": "#0056CC"
+        }
+      },
+      "contactSection": {
+        "background": "#FAFAFA",
+        "inputBorder": "#DADADA",
+        "inputFocus": {
+          "borderColor": "#0056CC",
+          "boxShadow": "0 0 0 3px rgba(0,86,204,0.2)"
+        },
+        "submitButton": {
+          "background": "#0056CC",
+          "text": "#FFFFFF",
+          "hover": {
+            "background": "#0042A0"
+          }
+        }
+      },
+      "footer": {
+        "background": "#1C1C1C",
+        "text": "#FFFFFF",
+        "linkColor": "#B0BEC5",
+        "hoverLinkColor": "#FFFFFF"
+      }
+    },
+    "componentStates": {
+      "buttons": {
+        "default": {
+          "cursor": "pointer",
+          "transition": "background-color 0.3s"
+        },
+        "hover": {
+          "filter": "brightness(0.95)"
+        },
+        "active": {
+          "transform": "scale(0.98)"
+        },
+        "disabled": {
+          "background": "#CCCCCC",
+          "text": "#666666",
+          "cursor": "not-allowed"
+        }
+      },
+      "cards": {
+        "hover": {
+          "shadow": "0 4px 12px rgba(0,0,0,0.1)"
+        }
+      }
+    },
+    "DO_NOT_rules": {
+      "cardGradients": "DO NOT apply hero or button gradients to card backgrounds.",
+      "iconColors": "DO NOT use button background colors as icon fill colors.",
+      "textColors": "DO NOT use low contrast colors (#AAA or below) for text on white backgrounds.",
+      "shadows": "DO NOT apply drop shadows to inline text or icons inside text blocks.",
+      "gradientMisuse": "DO NOT use background gradients on border or icon elements."
+    }
+  }
+  
