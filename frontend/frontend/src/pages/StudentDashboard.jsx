@@ -1,101 +1,110 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import Profile from '../student/Profile'
+import AcademicAnalysis from '../student/AcademicAnalysis'
+import Leadership from '../student/Leadership'
+import ScholarshipStatus from '../student/ScholarshipStatus'
+import HomePage from '../student/HomePage'
+import GreenInitiative from '../student/GreenInitiative'
+import logo from '../assets/logo.jpg'
 
 const StudentDashboard = () => {
-  const { t } = useTranslation()
+  const [activeTab, setActiveTab] = useState('home')
+  const navigate = useNavigate()
+
+  const tabs = [
+    { id: 'home', name: 'Home', icon: '🏠' },
+    { id: 'profile', name: 'Profile', icon: '👤' },
+    { id: 'analysis', name: 'Academic Analysis', icon: '📊' },
+    { id: 'leadership', name: 'Leadership', icon: '⭐' },
+    { id: 'scholarship', name: 'Scholarship Status', icon: '🎓' },
+    { id: 'green', name: 'Green Initiative', icon: '🌳' }
+  ]
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('role')
+    localStorage.removeItem('user')
+    navigate('/')
+  }
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'home':
+        return <HomePage />
+      case 'profile':
+        return <Profile />
+      case 'analysis':
+        return <AcademicAnalysis />
+      case 'leadership':
+        return <Leadership />
+      case 'scholarship':
+        return <ScholarshipStatus />
+      case 'green':
+        return <GreenInitiative />
+      default:
+        return <HomePage />
+    }
+  }
 
   return (
-    <div className="pt-16 min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                {t('dashboard.student.title')}
-              </h1>
-              <p className="text-gray-600 mt-2">
-                {t('dashboard.student.subtitle')}
-              </p>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header - Matching main website design */}
+      <header className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            {/* Logo */}
+            <div className="flex-shrink-0">
+              <div className="flex items-center">
+                <img src={logo} alt="Visions Global Empowerment" className="h-12 w-auto" />
+                <span className="ml-3 text-xl font-semibold text-gray-900">Student Portal</span>
+              </div>
             </div>
+
+            {/* User Info and Logout */}
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-500">
-                {t('dashboard.welcome')}
+              <span className="text-sm text-gray-600">
+                Welcome, {JSON.parse(localStorage.getItem('user') || '{}').name || 'Student'}
               </span>
               <button
-                onClick={() => {
-                  localStorage.removeItem('token')
-                  localStorage.removeItem('role')
-                  localStorage.removeItem('user')
-                  window.location.href = '/'
-                }}
-                className="bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700 transition-colors"
+                onClick={handleLogout}
+                className="bg-[#0056CC] hover:bg-[#0042A0] text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200"
               >
-                {t('dashboard.logout')}
+                Logout
               </button>
             </div>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Placeholder cards for future dashboard content */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-              <div className="flex items-center">
-                <div className="flex-shrink-0">
-                  <span className="text-2xl">📖</span>
-                </div>
-                <div className="ml-4">
-                  <h3 className="text-lg font-medium text-blue-900">
-                    {t('dashboard.student.courses')}
-                  </h3>
-                  <p className="text-blue-700">
-                    {t('dashboard.student.courses.enrolled')}
-                  </p>
-                </div>
-              </div>
-            </div>
+        </div>
+      </header>
 
-            <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-              <div className="flex items-center">
-                <div className="flex-shrink-0">
-                  <span className="text-2xl">📈</span>
-                </div>
-                <div className="ml-4">
-                  <h3 className="text-lg font-medium text-green-900">
-                    {t('dashboard.student.progress')}
-                  </h3>
-                  <p className="text-green-700">
-                    {t('dashboard.student.progress.track')}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-purple-50 border border-purple-200 rounded-lg p-6">
-              <div className="flex items-center">
-                <div className="flex-shrink-0">
-                  <span className="text-2xl">🏆</span>
-                </div>
-                <div className="ml-4">
-                  <h3 className="text-lg font-medium text-purple-900">
-                    {t('dashboard.student.achievements')}
-                  </h3>
-                  <p className="text-purple-700">
-                    {t('dashboard.student.achievements.earned')}
-                  </p>
-                </div>
-              </div>
-            </div>
+      {/* Main Content */}
+      <div className="flex pt-16">
+        {/* Sidebar Navigation */}
+        <div className="w-64 bg-white shadow-lg fixed left-0 top-16 h-full">
+          <div className="p-6">
+            <nav className="space-y-2">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors font-medium text-lg ${
+                    activeTab === tab.id
+                      ? 'bg-[#0056CC] text-white shadow-md'
+                      : 'text-gray-700 hover:bg-gray-100 hover:text-[#0056CC]'
+                  }`}
+                >
+                  <span className="text-xl">{tab.icon}</span>
+                  <span>{tab.name}</span>
+                </button>
+              ))}
+            </nav>
           </div>
+        </div>
 
-          <div className="mt-8 text-center">
-            <div className="bg-gray-100 rounded-lg p-8">
-              <span className="text-4xl mb-4 block">🚧</span>
-              <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                {t('dashboard.coming.soon')}
-              </h3>
-              <p className="text-gray-600">
-                {t('dashboard.student.features.coming')}
-              </p>
-            </div>
+        {/* Main Content Area */}
+        <div className="flex-1 ml-64">
+          <div className="p-8">
+            {renderContent()}
           </div>
         </div>
       </div>

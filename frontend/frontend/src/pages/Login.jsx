@@ -50,6 +50,26 @@ const Login = () => {
     await new Promise(resolve => setTimeout(resolve, 1000))
     
     try {
+      // For testing: if role is student, always redirect to dashboard
+      if (role === 'student') {
+        // Simulate successful login response
+        const mockResponse = {
+          token: `dummy_jwt_token_${Date.now()}`,
+          role: role,
+          user: {
+            id: `user_${Date.now()}`,
+            username: formData.username,
+            name: formData.username,
+            email: `${formData.username}@example.com`,
+            role: role
+          }
+        }
+        localStorage.setItem('token', mockResponse.token)
+        localStorage.setItem('role', mockResponse.role)
+        localStorage.setItem('user', JSON.stringify(mockResponse.user))
+        navigate('/student-dashboard')
+        return
+      }
       // Check against dummy credentials
       const credentials = dummyCredentials[role] || []
       const user = credentials.find(cred => 
