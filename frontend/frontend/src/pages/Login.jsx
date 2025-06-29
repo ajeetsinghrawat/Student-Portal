@@ -50,68 +50,39 @@ const Login = () => {
     await new Promise(resolve => setTimeout(resolve, 1000))
     
     try {
-      // For testing: if role is student, always redirect to dashboard
-      if (role === 'student') {
-        // Simulate successful login response
-        const mockResponse = {
-          token: `dummy_jwt_token_${Date.now()}`,
-          role: role,
-          user: {
-            id: `user_${Date.now()}`,
-            username: formData.username,
-            name: formData.username,
-            email: `${formData.username}@example.com`,
-            role: role
-          }
+      // For testing: allow any username/password for both student and educator roles
+      // Simulate successful login response
+      const mockResponse = {
+        token: `dummy_jwt_token_${Date.now()}`,
+        role: role,
+        user: {
+          id: `user_${Date.now()}`,
+          username: formData.username,
+          name: formData.username,
+          email: `${formData.username}@example.com`,
+          role: role
         }
-        localStorage.setItem('token', mockResponse.token)
-        localStorage.setItem('role', mockResponse.role)
-        localStorage.setItem('user', JSON.stringify(mockResponse.user))
-        navigate('/student-dashboard')
-        return
       }
-      // Check against dummy credentials
-      const credentials = dummyCredentials[role] || []
-      const user = credentials.find(cred => 
-        cred.username === formData.username && cred.password === formData.password
-      )
       
-      if (user) {
-        // Simulate successful login response
-        const mockResponse = {
-          token: `dummy_jwt_token_${Date.now()}`,
-          role: role,
-          user: {
-            id: `user_${Date.now()}`,
-            username: user.username,
-            name: user.name,
-            email: `${user.username}@example.com`,
-            role: role
-          }
-        }
-        
-        // Store JWT token and role in localStorage
-        localStorage.setItem('token', mockResponse.token)
-        localStorage.setItem('role', mockResponse.role)
-        localStorage.setItem('user', JSON.stringify(mockResponse.user))
-        
-        // Get redirect URL from query params or default based on role
-        const redirectUrl = new URLSearchParams(location.search).get('redirect')
-        
-        if (redirectUrl) {
-          navigate(redirectUrl)
-        } else {
-          // Redirect based on role
-          if (mockResponse.role === 'educator') {
-            navigate('/educator-dashboard')
-          } else if (mockResponse.role === 'student') {
-            navigate('/student-dashboard')
-          } else {
-            navigate('/dashboard')
-          }
-        }
+      // Store JWT token and role in localStorage
+      localStorage.setItem('token', mockResponse.token)
+      localStorage.setItem('role', mockResponse.role)
+      localStorage.setItem('user', JSON.stringify(mockResponse.user))
+      
+      // Get redirect URL from query params or default based on role
+      const redirectUrl = new URLSearchParams(location.search).get('redirect')
+      
+      if (redirectUrl) {
+        navigate(redirectUrl)
       } else {
-        setError('Invalid username or password. Please try again.')
+        // Redirect based on role
+        if (mockResponse.role === 'educator') {
+          navigate('/educator-dashboard')
+        } else if (mockResponse.role === 'student') {
+          navigate('/student-dashboard')
+        } else {
+          navigate('/dashboard')
+        }
       }
     } catch (err) {
       console.error('Login error:', err)
