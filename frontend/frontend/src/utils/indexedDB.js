@@ -1,25 +1,60 @@
-import { openDB } from 'idb';
+const DB_NAME = 'OfflineStudentDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'offline-students';
 
-export const getDB = async () => openDB('visions-db', 1, {
-  upgrade(db) {
-    db.createObjectStore('feedback', { keyPath: 'id', autoIncrement: true });
-    db.createObjectStore('marks', { keyPath: 'id', autoIncrement: true });
-  },
-});
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
 
-export const saveOfflineData = async (store, data) => {
-  const db = await getDB();
-  await db.add(store, data);
-};
+    request.onupgradeneeded = (event) => {
+      const db = event.target.result;
 
-export const getAllOfflineData = async (store) => {
-  const db = await getDB();
-  return await db.getAll(store);
-};
+      // ✅ Removed keyPath 'id' to avoid conflicts
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { autoIncrement: true });
+      }
+    };
 
-export const clearOfflineData = async (store) => {
-  const db = await getDB();
-  const tx = db.transaction(store, 'readwrite');
-  await tx.objectStore(store).clear();
-  await tx.done;
-};
+    request.onsuccess = (event) => {
+      resolve(event.target.result);
+    };
+
+    request.onerror = (event) => {
+      reject(event.target.error);
+    };
+  });
+}
+
+export async function saveOfflineData(data) {
+  const db = await openDB();
+  const transaction = db.transaction(STORE_NAME, 'readwrite');
+  const store = transaction.objectStore(STORE_NAME);
+
+  // ✅ Remove conflicting id fields before saving
+  const { id, _id, ...cleanData } = data;
+
+  try {
+    store.add(cleanData);
+  } catch (error) {
+    console.error("Error saving offline data:", error);
+  }
+}
+
+export async function getAllOfflineData() {
+  const db = await openDB();
+  const transaction = db.transaction(STORE_NAME, 'readonly');
+  const store = transaction.objectStore(STORE_NAME);
+
+  return new Promise((resolve, reject) => {
+    const request = store.getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+export async function clearOfflineData() {
+  const db = await openDB();
+  const transaction = db.transaction(STORE_NAME, 'readwrite');
+  const store = transaction.objectStore(STORE_NAME);
+  return store.clear();
+}

@@ -2,6 +2,17 @@ const express = require('express');
 const router = express.Router();
 const Student = require('../models/student');
 
+// Add in your existing routes
+router.get('/all', async (req, res) => {
+  try {
+    const students = await Student.find({}, 'name _id');
+    res.json(students);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+
 // Get student home page data (current percentage, grade, line chart data)
 router.get('/home/:studentId', async (req, res) => {
   try {
