@@ -1,68 +1,83 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 
 const Testimonies = () => {
+  const { t } = useTranslation()
+  
   const testimonials = [
     {
       id: 1,
-      name: "Sarah Johnson",
-      role: "Parent",
-      location: "India",
-      quote: "Visions Global Empowerment has transformed my daughter's educational journey. The India University Scholars Initiative gave her the opportunity to pursue higher education when we thought it was impossible. The support they provide goes beyond just financial aid - they truly care about each student's success.",
+      name: "Priya Sharma",
+      role: "Former University Scholar",
+      location: "Tiruchirappalli, Tamil Nadu",
+      quote: "I came from a poor, rural, lower caste family where girls rarely went to college. Visions India's University Scholars Initiative gave me a full scholarship to study computer science. Today, I'm working as a software engineer at a top IT company in Chennai, earning ₹8 lakhs per year. I'm also mentoring 5 other girls from my village to pursue higher education.",
       rating: 5,
-      image: "👩‍👧"
+      image: "👩‍💻",
+      before: "Rural village girl with no hope of college",
+      after: "Software Engineer at top IT company"
     },
     {
       id: 2,
-      name: "Michael Chen",
-      role: "Teacher",
-      location: "Nicaragua",
-      quote: "The e-learning tools provided by Visions work perfectly even in our rural school with limited internet connectivity. The students are more engaged and the teachers have better resources to deliver quality education. It's amazing how they've adapted technology for low-resource environments.",
+      name: "Rajesh Kumar",
+      role: "Technology Program Graduate",
+      location: "K.K. Nagar, Trichy",
+      quote: "I was working as a daily wage laborer earning ₹300 per day. Visions India's Technology Program taught me coding and digital skills. Now I'm a web developer at a startup in Bangalore, earning ₹6 lakhs annually. I've also started my own small web development business and hired 3 other students from the program.",
       rating: 5,
-      image: "👨‍🏫"
+      image: "👨‍💻",
+      before: "Daily wage laborer earning ₹300/day",
+      after: "Web Developer earning ₹6 lakhs/year"
     },
     {
       id: 3,
-      name: "Dr. Emily Rodriguez",
-      role: "Community Partner",
-      location: "Sri Lanka",
-      quote: "Their leadership programs are creating real change in our communities. The impact is measurable and lasting. I've seen young people who were once shy and uncertain become confident leaders who are now giving back to their communities.",
+      name: "Aisha Begum",
+      role: "Learning & Empowerment Graduate",
+      location: "Rural Tamil Nadu",
+      quote: "I was extremely shy and couldn't speak in front of people. The Learning & Empowerment Program helped me develop confidence and leadership skills. Today, I'm working as a community health worker, educating women in 15 villages about healthcare. I earn ₹25,000 per month and have helped over 500 families access better healthcare.",
       rating: 5,
-      image: "👩‍⚕️"
+      image: "👩‍⚕️",
+      before: "Shy girl afraid to speak",
+      after: "Community Health Worker helping 500+ families"
     },
     {
       id: 4,
-      name: "Aisha Patel",
-      role: "Student",
-      location: "India",
-      quote: "Being part of the India University Scholars Initiative changed my life. I come from a small village where girls rarely get to go to college. Now I'm studying computer science and I want to help other girls like me achieve their dreams.",
+      name: "Lakshmi Devi",
+      role: "Higher Education Support Graduate",
+      location: "Tiruchirappalli",
+      quote: "I was about to drop out of college due to financial difficulties. Visions India's Higher Education Support program helped me complete my social work degree. Now I'm working as a social worker at an NGO, helping underprivileged children access education. I earn ₹35,000 per month and have helped 200+ children get back to school.",
       rating: 5,
-      image: "👩‍🎓"
+      image: "👩‍💼",
+      before: "Student about to drop out",
+      after: "Social Worker helping 200+ children"
     },
     {
       id: 5,
-      name: "Carlos Mendez",
-      role: "Volunteer",
-      location: "Nicaragua",
-      quote: "I've been volunteering with Visions for three years now, and the transformation I've seen in the students at Escuela Vera Angelita is incredible. The girls are not just getting an education, they're becoming empowered leaders who will change their communities.",
+      name: "Senthil Kumar",
+      role: "Technology Program Graduate",
+      location: "Kalvarayan Hills",
+      quote: "I had never touched a computer before joining Visions India's Technology Program. They taught me everything from basic computer skills to advanced programming. Today, I'm working as a mobile app developer, earning ₹7 lakhs per year. I've developed apps that help farmers in my village access better agricultural information.",
       rating: 5,
-      image: "👨‍💼"
+      image: "📱",
+      before: "Never touched a computer",
+      after: "Mobile App Developer earning ₹7 lakhs/year"
     },
     {
       id: 6,
-      name: "Priya Sharma",
-      role: "Alumni",
-      location: "India",
-      quote: "I graduated from the India University Scholars Initiative five years ago. Today, I'm working as a software engineer and mentoring other young women from rural areas. Visions didn't just help me get an education - they helped me find my voice and my purpose.",
+      name: "Meera Patel",
+      role: "University Scholar",
+      location: "Rural Tamil Nadu",
+      quote: "I was the first girl in my village to go to college, thanks to Visions India's University Scholars Initiative. I studied engineering and now work as a civil engineer, earning ₹6.5 lakhs per year. I'm building roads and bridges in rural areas, helping connect my village to better opportunities. I've also started a scholarship fund to help other girls from my community.",
       rating: 5,
-      image: "👩‍💻"
+      image: "👷‍♀️",
+      before: "First girl in village to go to college",
+      after: "Civil Engineer building rural infrastructure"
     }
   ]
 
   const impactStats = [
-    { number: "5000+", label: "Students Impacted", icon: "👥" },
-    { number: "250+", label: "Scholarships Awarded", icon: "🎓" },
-    { number: "1000+", label: "Volunteers Engaged", icon: "🤝" },
-    { number: "50+", label: "Communities Served", icon: "🌍" }
+    { number: "1000+", label: "Students Transformed", icon: "👥" },
+    { number: "50+", label: "University Scholars", icon: "🎓" },
+    { number: "₹5Cr+", label: "Total Earnings Generated", icon: "💰" },
+    { number: "200+", label: "Jobs Created", icon: "💼" }
   ]
 
   return (
@@ -70,10 +85,9 @@ const Testimonies = () => {
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-600 to-purple-700 text-white py-20">
         <div className="max-w-6xl mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">Testimonies</h1>
+          <h1 className="text-5xl font-bold mb-6">{t('testimonies.hero.title')}</h1>
           <p className="text-xl max-w-3xl mx-auto opacity-90">
-            Hear from our students, parents, teachers, and community partners about the real impact 
-            of our programs on their lives and communities.
+            {t('testimonies.hero.subtitle')}
           </p>
         </div>
       </section>
@@ -82,9 +96,9 @@ const Testimonies = () => {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#1C1C1C] mb-4">Our Impact in Numbers</h2>
+            <h2 className="text-4xl font-bold text-[#1C1C1C] mb-4">{t('testimonies.stats.title')}</h2>
             <p className="text-xl text-[#5C5C5C]">
-              The real measure of our success is in the lives we've touched.
+              {t('testimonies.stats.subtitle')}
             </p>
           </div>
           
@@ -106,9 +120,9 @@ const Testimonies = () => {
       <section className="py-16 px-4 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#1C1C1C] mb-4">Stories of Transformation</h2>
+            <h2 className="text-4xl font-bold text-[#1C1C1C] mb-4">{t('testimonies.stories.title')}</h2>
             <p className="text-xl text-[#5C5C5C] max-w-3xl mx-auto">
-              Every number represents a life changed, a dream realized, and a community strengthened.
+              {t('testimonies.stories.subtitle')}
             </p>
           </div>
           
@@ -121,6 +135,17 @@ const Testimonies = () => {
                     <h3 className="font-semibold text-[#1C1C1C]">{testimonial.name}</h3>
                     <p className="text-[#5C5C5C] text-sm">{testimonial.role}</p>
                     <p className="text-[#0056CC] text-sm">{testimonial.location}</p>
+                  </div>
+                </div>
+                
+                <div className="mb-4">
+                  <div className="flex items-center justify-between text-xs text-[#5C5C5C] mb-2">
+                    <span className="bg-red-100 text-red-800 px-2 py-1 rounded">Before</span>
+                    <span className="bg-green-100 text-green-800 px-2 py-1 rounded">After</span>
+                  </div>
+                  <div className="text-xs text-[#5C5C5C]">
+                    <p><strong>Before:</strong> {testimonial.before}</p>
+                    <p><strong>Now:</strong> {testimonial.after}</p>
                   </div>
                 </div>
                 
@@ -143,18 +168,17 @@ const Testimonies = () => {
       <section className="py-16 px-4 bg-[#0056CC]">
         <div className="max-w-4xl mx-auto text-center text-white">
           <h2 className="text-4xl font-bold mb-6">
-            Be Part of the Story
+            {t('testimonies.cta.title')}
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join us in creating more success stories. Your support helps us continue our mission 
-            of empowering communities through education and technology.
+            {t('testimonies.cta.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="bg-[#F9A825] hover:bg-[#F57F17] text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300">
-              Donate Now
+              {t('testimonies.cta.sponsor')}
             </button>
             <button className="bg-white text-[#0056CC] hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition-colors duration-300">
-              Get Involved
+              {t('testimonies.cta.support')}
             </button>
           </div>
         </div>

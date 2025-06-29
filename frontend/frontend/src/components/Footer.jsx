@@ -20,14 +20,11 @@ const Footer = () => {
               {t('footer.description')}
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-[#B0BEC5] hover:text-white transition-colors duration-200">
+              <a href="https://www.facebook.com/visionsglobalempowermentindia/" target="_blank" rel="noopener noreferrer" className="text-[#B0BEC5] hover:text-white transition-colors duration-200">
                 Facebook
               </a>
-              <a href="#" className="text-[#B0BEC5] hover:text-white transition-colors duration-200">
-                Twitter
-              </a>
-              <a href="#" className="text-[#B0BEC5] hover:text-white transition-colors duration-200">
-                Instagram
+              <a href="https://www.linkedin.com/company/visions-global-empowerment-india/" target="_blank" rel="noopener noreferrer" className="text-[#B0BEC5] hover:text-white transition-colors duration-200">
+                LinkedIn
               </a>
             </div>
           </div>
@@ -65,16 +62,18 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="text-[#B0BEC5]">
                 <strong>Email:</strong><br />
-                info@visionseducation.org
+                info@visionsindia.org
               </div>
               <div className="text-[#B0BEC5]">
                 <strong>Phone:</strong><br />
-                +1.714.660.3054
+                +91-XXXXXXXXXX
               </div>
               <div className="text-[#B0BEC5]">
                 <strong>Address:</strong><br />
-                18800 Von Karman Ave., Suite A<br />
-                Irvine, CA, 92612, USA
+                27, Wireless Road<br />
+                Kurunji Nagar West, K.K. Nagar<br />
+                Tiruchirappalli, Tamil Nadu 620 021<br />
+                India
               </div>
             </div>
           </div>
