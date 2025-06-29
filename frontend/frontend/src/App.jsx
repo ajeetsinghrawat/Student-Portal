@@ -1,34 +1,59 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { LanguageProvider } from './contexts/LanguageContext'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import ProtectedRoute from './components/ProtectedRoute'
+import Home from './pages/Home'
+import AboutUs from './pages/AboutUs'
+import Contact from './pages/Contact'
+import Testimonies from './pages/Testimonies'
+import Donate from './pages/Donate'
+import Login from './pages/Login'
+import StudentDashboard from './pages/StudentDashboard'
+import EducatorDashboard from './pages/EducatorDashboard'
 
-function App() {
-  const [count, setCount] = useState(0)
+function AppContent() {
+  const location = useLocation()
+  const isStudentDashboard = location.pathname === '/student-dashboard'
+  const isEducatorDashboard = location.pathname === '/educator-dashboard'
+  const isDashboard = isStudentDashboard || isEducatorDashboard
+
+  if (isDashboard) {
+    return (
+      <div className="min-h-screen">
+        <Routes>
+          <Route path="/student-dashboard" element={<StudentDashboard />} />
+          <Route path="/educator-dashboard" element={<EducatorDashboard />} />
+        </Routes>
+      </div>
+    )
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-grow pt-16">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/testimonies" element={<Testimonies />} />
+          <Route path="/donate" element={<Donate />} />
+          <Route path="/login" element={<Login />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </LanguageProvider>
   )
 }
 
