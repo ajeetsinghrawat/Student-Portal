@@ -12,11 +12,8 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.2",
-<<<<<<< HEAD
     "cors": "^2.8.5",
     "dotenv": "^17.0.0",
-=======
->>>>>>> fdceae4ee823dde5289f0bb43546a06490bf3ec8
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^6.17.0",

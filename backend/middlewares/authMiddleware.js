@@ -1,4 +1,3 @@
-
 const jwt = require("jsonwebtoken");
 const Admin = require("../models/admin");
 const Teacher = require("../models/teacher");
