@@ -1,56 +1,75 @@
-import React, { useState } from 'react';
-import { X, User, Phone, MapPin, School } from 'lucide-react';
+import React, { useState } from "react";
+import axios from "axios";
+import { X, User, Phone, MapPin, School } from "lucide-react";
+import { saveOfflineData } from "../utils/indexedDB"; // Update path as needed
+import { toast } from "react-toastify";
 
 const AddStudentModal = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({
-    name: '',
-    age: '',
-    gender: '',
-    mobileNumber: '',
-    address: '',
-    school: ''
+    name: "",
+    age: "",
+    gender: "",
+    mobileNumber: "",
+    address: "",
+    school: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Here you would typically save to MongoDB
-    console.log('Student data:', formData);
-    localStorage.setItem(`student_${Date.now()}`, JSON.stringify(formData));
-    
-    setIsSubmitting(false);
+
+    const studentData = {
+      ...formData,
+      timestamp: Date.now(),
+    };
+
+    const token = localStorage.getItem("token");
+
+    try {
+      await axios.post(
+        "http://localhost:5000/api/educator/students",
+        studentData,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      toast.success("✅ Student saved to server");
+    } catch (error) {
+      console.warn("Failed to sync online. Saving offline...", error.message);
+      await saveOfflineData("students", studentData);
+      toast.info("📦 Saved offline. Will sync later.");
+    }
+
     setSubmitted(true);
-    
-    // Reset form after 2 seconds
+    setIsSubmitting(false);
+
     setTimeout(() => {
       setSubmitted(false);
       setFormData({
-        name: '',
-        age: '',
-        gender: '',
-        mobileNumber: '',
-        address: '',
-        school: ''
+        name: "",
+        age: "",
+        gender: "",
+        mobileNumber: "",
+        address: "",
+        school: "",
       });
       onClose();
     }, 2000);
   };
 
-  const isFormValid = Object.values(formData).every(value => value.trim() !== '');
+  const isFormValid = Object.values(formData).every(
+    (value) => value.trim() !== ""
+  );
 
   if (!isOpen) return null;
 
@@ -75,119 +94,62 @@ const AddStudentModal = ({ isOpen, onClose }) => {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          {/* Name */}
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-              Full Name
-            </label>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleInputChange}
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
-                placeholder="Enter student's full name"
-                required
-              />
+          {[
+            {
+              label: "Full Name",
+              icon: <User />,
+              name: "name",
+              placeholder: "Enter student's full name",
+            },
+            { label: "Age", name: "age", placeholder: "Enter age" },
+            { label: "Gender", name: "gender", placeholder: "Enter gender" },
+            {
+              label: "Mobile Number",
+              icon: <Phone />,
+              name: "mobileNumber",
+              placeholder: "Enter mobile number",
+            },
+            {
+              label: "Address",
+              icon: <MapPin />,
+              name: "address",
+              placeholder: "Enter full address",
+            },
+            {
+              label: "School",
+              icon: <School />,
+              name: "school",
+              placeholder: "Enter school name",
+            },
+          ].map(({ label, icon, name, placeholder }) => (
+            <div key={name}>
+              <label
+                htmlFor={name}
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+                {label}
+              </label>
+              <div className="relative">
+                {icon && (
+                  <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    {icon}
+                  </span>
+                )}
+                <input
+                  type="text"
+                  id={name}
+                  name={name}
+                  value={formData[name]}
+                  onChange={handleInputChange}
+                  className={`w-full ${
+                    icon ? "pl-10" : "pl-4"
+                  } pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200`}
+                  placeholder={placeholder}
+                  required
+                />
+              </div>
             </div>
-          </div>
-
-          {/* Age */}
-          <div>
-            <label htmlFor="age" className="block text-sm font-medium text-gray-700 mb-2">
-              Age
-            </label>
-            <input
-              type="text"
-              id="age"
-              name="age"
-              value={formData.age}
-              onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
-              placeholder="Enter age"
-              required
-            />
-          </div>
-
-          {/* Gender */}
-          <div>
-            <label htmlFor="gender" className="block text-sm font-medium text-gray-700 mb-2">
-              Gender
-            </label>
-            <input
-              type="text"
-              id="gender"
-              name="gender"
-              value={formData.gender}
-              onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
-              placeholder="Enter gender"
-              required
-            />
-          </div>
-
-          {/* Mobile Number */}
-          <div>
-            <label htmlFor="mobileNumber" className="block text-sm font-medium text-gray-700 mb-2">
-              Mobile Number
-            </label>
-            <div className="relative">
-              <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                id="mobileNumber"
-                name="mobileNumber"
-                value={formData.mobileNumber}
-                onChange={handleInputChange}
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
-                placeholder="Enter mobile number"
-                required
-              />
-            </div>
-          </div>
-
-          {/* Address */}
-          <div>
-            <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
-              Address
-            </label>
-            <div className="relative">
-              <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                id="address"
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
-                placeholder="Enter full address"
-                required
-              />
-            </div>
-          </div>
-
-          {/* School */}
-          <div>
-            <label htmlFor="school" className="block text-sm font-medium text-gray-700 mb-2">
-              School
-            </label>
-            <div className="relative">
-              <School className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                id="school"
-                name="school"
-                value={formData.school}
-                onChange={handleInputChange}
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
-                placeholder="Enter school name"
-                required
-              />
-            </div>
-          </div>
+          ))}
 
           {/* Submit Button */}
           <div className="pt-4">
@@ -196,10 +158,10 @@ const AddStudentModal = ({ isOpen, onClose }) => {
               disabled={!isFormValid || isSubmitting}
               className={`w-full py-3 px-4 rounded-lg font-semibold transition-all duration-200 ${
                 submitted
-                  ? 'bg-green-500 text-white'
+                  ? "bg-green-500 text-white"
                   : isFormValid && !isSubmitting
-                  ? 'bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white shadow-lg hover:shadow-xl transform hover:scale-105'
-                  : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                  ? "bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white shadow-lg hover:shadow-xl transform hover:scale-105"
+                  : "bg-gray-200 text-gray-400 cursor-not-allowed"
               }`}
             >
               {submitted ? (
@@ -213,7 +175,7 @@ const AddStudentModal = ({ isOpen, onClose }) => {
                   Adding Student...
                 </span>
               ) : (
-                'Add Student'
+                "Add Student"
               )}
             </button>
           </div>
