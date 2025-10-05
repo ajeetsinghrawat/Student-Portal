@@ -137,7 +137,7 @@ const Contact = () => {
                   <h3 className="text-xl font-semibold text-[#1C1C1C] mb-4">{t('contact.info.details.title')}</h3>
                   <div className="space-y-3">
                     <p className="text-[#5C5C5C]">
-                      <strong>Phone:</strong> +91-XXXXXXXXXX
+                      <strong>Phone:</strong> +91XXXXXXXXXX
                     </p>
                     <p className="text-[#5C5C5C]">
                       <strong>Email:</strong> info@visionsindia.org
